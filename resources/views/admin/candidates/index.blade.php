@@ -38,11 +38,85 @@
             </div>
         @endforeach
     </div>
+
+    <!-- Komposisi Berdasarkan Jenis Kelamin -->
+    @php
+        $totalMale = (int) ($genderRecap->firstWhere('gender', 'Laki-laki')->total ?? 0);
+        $totalFemale = (int) ($genderRecap->firstWhere('gender', 'Perempuan')->total ?? 0);
+        $totalUnspecified = (int) $genderRecap->filter(fn ($row) => ! in_array($row->gender, ['Laki-laki', 'Perempuan'], true))->sum('total');
+        $totalGenderAll = $totalMale + $totalFemale + $totalUnspecified;
+        $pctMale = $totalGenderAll > 0 ? round(($totalMale / $totalGenderAll) * 100) : 0;
+        $pctFemale = $totalGenderAll > 0 ? round(($totalFemale / $totalGenderAll) * 100) : 0;
+        $pctUnspecified = $totalGenderAll > 0 ? max(0, 100 - $pctMale - $pctFemale) : 0;
+    @endphp
+    <div class="mt-5 pt-4 border-t border-gray-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h2 class="text-xs font-black text-gray-700 uppercase tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-venus-mars text-[#4e73df]"></i> Komposisi Berdasarkan Jenis Kelamin
+            </h2>
+            <span class="text-[11px] font-semibold text-gray-500">Total Peserta: <strong class="text-gray-800">{{ $totalGenderAll }}</strong></span>
+        </div>
+
+        <div class="grid grid-cols-1 {{ $totalUnspecified > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2' }} gap-3 mb-3">
+            <div class="p-3 rounded bg-blue-50/70 border border-blue-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-mars text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold text-blue-700 uppercase">Laki-laki</div>
+                        <div class="text-[11px] font-semibold text-gray-500">{{ $pctMale }}%</div>
+                    </div>
+                </div>
+                <div class="text-xl font-black text-blue-700">{{ $totalMale }}</div>
+            </div>
+
+            <div class="p-3 rounded bg-pink-50/70 border border-pink-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center">
+                        <i class="fa-solid fa-venus text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-bold text-pink-700 uppercase">Perempuan</div>
+                        <div class="text-[11px] font-semibold text-gray-500">{{ $pctFemale }}%</div>
+                    </div>
+                </div>
+                <div class="text-xl font-black text-pink-700">{{ $totalFemale }}</div>
+            </div>
+
+            @if($totalUnspecified > 0)
+                <div class="p-3 rounded bg-gray-50 border border-gray-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-gray-200 text-gray-600 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-question text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold text-gray-600 uppercase">Belum Diisi</div>
+                            <div class="text-[11px] font-semibold text-gray-500">{{ $pctUnspecified }}%</div>
+                        </div>
+                    </div>
+                    <div class="text-xl font-black text-gray-700">{{ $totalUnspecified }}</div>
+                </div>
+            @endif
+        </div>
+
+        <div class="w-full h-2.5 rounded-full overflow-hidden bg-gray-100 border border-gray-200 flex">
+            @if($totalMale > 0)
+                <div class="bg-blue-500 h-full transition-all" style="width: {{ ($totalMale / $totalGenderAll) * 100 }}%" title="Laki-laki: {{ $totalMale }} ({{ $pctMale }}%)"></div>
+            @endif
+            @if($totalFemale > 0)
+                <div class="bg-pink-500 h-full transition-all" style="width: {{ ($totalFemale / $totalGenderAll) * 100 }}%" title="Perempuan: {{ $totalFemale }} ({{ $pctFemale }}%)"></div>
+            @endif
+            @if($totalUnspecified > 0)
+                <div class="bg-gray-300 h-full transition-all" style="width: {{ ($totalUnspecified / $totalGenderAll) * 100 }}%" title="Belum Diisi: {{ $totalUnspecified }} ({{ $pctUnspecified }}%)"></div>
+            @endif
+        </div>
+    </div>
 </div>
 
 <!-- Search & Filter Controls -->
 <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-6">
-    <form method="GET" action="{{ route('admin.candidates.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+    <form method="GET" action="{{ route('admin.candidates.index') }}" class="grid grid-cols-1 sm:grid-cols-5 gap-4">
         <div>
             <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Pilih Periode Sumpah</label>
             <select name="period_id" onchange="this.form.submit()" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#4e73df]">
@@ -61,6 +135,15 @@
                 @foreach(['Islam', 'Protestan', 'Katolik', 'Hindu', 'Buddha', 'Konghucu'] as $rel)
                     <option value="{{ $rel }}" {{ request('religion') == $rel ? 'selected' : '' }}>{{ $rel }}</option>
                 @endforeach
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Filter Jenis Kelamin</label>
+            <select name="gender" onchange="this.form.submit()" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold focus:outline-none focus:ring-2 focus:ring-[#4e73df]">
+                <option value="">-- Semua Jenis Kelamin --</option>
+                <option value="Laki-laki" {{ request('gender') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                <option value="Perempuan" {{ request('gender') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
             </select>
         </div>
 
@@ -144,8 +227,18 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 font-semibold text-gray-800">{{ $c->religion }}</td>
-                        <td class="px-4 py-3 text-gray-600">{{ $c->admission_path }}</td>
+                        <td class="px-4 py-3 font-semibold text-gray-800">
+                            <div>{{ $c->religion }}</div>
+                            @if($c->gender)
+                                <div class="text-[10px] text-gray-500 font-normal">{{ $c->gender }}</div>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3 text-gray-600">
+                            <div>{{ $c->admission_path }}</div>
+                            @if($c->admission_path_note)
+                                <div class="text-[10px] text-gray-500 mt-0.5">{{ $c->admission_path_note }}</div>
+                            @endif
+                        </td>
                         <td class="px-4 py-3">
                             @if($c->agreed_rules)
                                 <span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">

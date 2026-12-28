@@ -241,8 +241,10 @@ class EventScheduleAndRuleTest extends TestCase
         $response = $this->get(route('token-access.oath-script'));
         $response->assertStatus(200);
         $response->assertSee('Naskah Lafal Sumpah Official', false);
-        $response->assertSee('NASKAH LAFAL SUMPAH PROFESI', false);
-        $response->assertSee('Cetak Dokumen');
+        $response->assertSee('Dokumen PDF Lafal Sumpah Belum Tersedia', false);
+        $response->assertDontSee('KEMENTERIAN PENDIDIKAN TINGGI', false);
+        $response->assertDontSee('Panduan Pembacaan Lafal Sumpah', false);
+        $response->assertDontSee('Cetak Dokumen', false);
     }
 
     public function test_unverified_public_user_is_redirected_to_token_form()

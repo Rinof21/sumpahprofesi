@@ -164,6 +164,9 @@
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
             <div class="text-[10px] text-gray-400 font-bold uppercase">Jalur Masuk</div>
             <div class="font-extrabold text-gray-900 text-sm mt-0.5">{{ $candidate->admission_path }}</div>
+            @if($candidate->admission_path_note)
+                <div class="text-[11px] text-gray-500 mt-0.5">{{ $candidate->admission_path_note }}</div>
+            @endif
         </div>
 
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
@@ -187,8 +190,8 @@
         </div>
 
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-            <div class="text-[10px] text-gray-400 font-bold uppercase">Jalur Masuk</div>
-            <div class="font-bold text-gray-900 mt-0.5">{{ $candidate->admission_path }}</div>
+            <div class="text-[10px] text-gray-400 font-bold uppercase">Jenis Kelamin</div>
+            <div class="font-bold text-gray-900 mt-0.5">{{ $candidate->gender ?: '-' }}</div>
         </div>
 
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
@@ -516,9 +519,18 @@
                     <input type="text" name="nim" value="{{ old('nim', $candidate->nim) }}" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                 </div>
 
-                <div class="sm:col-span-2">
-                    <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
-                    <input type="text" name="full_name" value="{{ old('full_name', $candidate->full_name) }}" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
+                        <input type="text" name="full_name" value="{{ old('full_name', $candidate->full_name) }}" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Jenis Kelamin</label>
+                        <select name="gender" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold">
+                            <option value="Laki-laki" {{ old('gender', $candidate->gender) === 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                            <option value="Perempuan" {{ old('gender', $candidate->gender) === 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
@@ -547,7 +559,8 @@
                         <option value="SNBP/SNMPTN" {{ $candidate->admission_path === 'SNBP/SNMPTN' ? 'selected' : '' }}>SNBP / SNMPTN</option>
                         <option value="SNBT/SBMPTN" {{ $candidate->admission_path === 'SNBT/SBMPTN' ? 'selected' : '' }}>SNBT / SBMPTN</option>
                         <option value="Mandiri" {{ $candidate->admission_path === 'Mandiri' ? 'selected' : '' }}>Mandiri</option>
-                        <option value="Kerjasama/Afirmasi" {{ $candidate->admission_path === 'Kerjasama/Afirmasi' ? 'selected' : '' }}>Kerjasama / Afirmasi</option>
+                        <option value="Beasiswa Pemda" {{ $candidate->admission_path === 'Beasiswa Pemda' ? 'selected' : '' }}>Beasiswa Pemda</option>
+                        <option value="Bidikmisi" {{ $candidate->admission_path === 'Bidikmisi' ? 'selected' : '' }}>Bidikmisi</option>
                     </select>
                 </div>
 
@@ -561,6 +574,11 @@
                         <option value="Buddha" {{ $candidate->religion === 'Buddha' ? 'selected' : '' }}>Buddha</option>
                         <option value="Konghucu" {{ $candidate->religion === 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
                     </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
+                    <input type="text" name="admission_path_note" maxlength="255" value="{{ old('admission_path_note', $candidate->admission_path_note) }}" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                 </div>
             </div>
 

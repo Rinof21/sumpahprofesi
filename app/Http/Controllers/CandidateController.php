@@ -86,11 +86,13 @@ class CandidateController extends Controller
             'nim' => ['required', 'string', 'unique:oath_candidates,nim'],
             'nik' => ['nullable', 'string'],
             'full_name' => ['required', 'string'],
+            'gender' => ['required', 'in:Laki-laki,Perempuan'],
             'birth_place' => ['required', 'string'],
             'birth_date' => ['required', 'date'],
             'father_name' => ['required', 'string'],
             'mother_name' => ['required', 'string'],
             'admission_path' => ['required', 'string'],
+            'admission_path_note' => ['nullable', 'string', 'max:255'],
             'religion' => ['required', 'string'],
         ]);
 
@@ -149,11 +151,13 @@ class CandidateController extends Controller
             'nim' => $validated['nim'],
             'nik' => $validated['nik'] ?? null,
             'full_name' => $validated['full_name'],
+            'gender' => $validated['gender'],
             'birth_place' => $validated['birth_place'],
             'birth_date' => $validated['birth_date'],
             'father_name' => $validated['father_name'],
             'mother_name' => $validated['mother_name'],
             'admission_path' => $validated['admission_path'],
+            'admission_path_note' => $validated['admission_path_note'] ?? null,
             'religion' => $validated['religion'],
             'agreed_rules' => false,
         ]);
@@ -183,11 +187,13 @@ class CandidateController extends Controller
             'nim' => ['required', 'string', 'unique:oath_candidates,nim,'.$candidate->id],
             'nik' => ['nullable', 'string'],
             'full_name' => ['required', 'string'],
+            'gender' => ['required', 'in:Laki-laki,Perempuan'],
             'birth_place' => ['required', 'string'],
             'birth_date' => ['required', 'date'],
             'father_name' => ['required', 'string'],
             'mother_name' => ['required', 'string'],
             'admission_path' => ['required', 'string'],
+            'admission_path_note' => ['nullable', 'string', 'max:255'],
             'religion' => ['required', 'string'],
         ]);
 

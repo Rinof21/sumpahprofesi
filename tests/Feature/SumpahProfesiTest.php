@@ -186,6 +186,7 @@ class SumpahProfesiTest extends TestCase
             'nim' => '22010119099',
             'nik' => '3275011204980099',
             'full_name' => 'Siti Rahma, S.Ked',
+            'gender' => 'Perempuan',
             'birth_place' => 'Pontianak',
             'birth_date' => '1999-05-10',
             'father_name' => 'Rahman',
@@ -202,6 +203,7 @@ class SumpahProfesiTest extends TestCase
             'nim' => '22010119099',
             'nik' => '3275011204980099',
             'full_name' => 'Siti Rahma, S.Ked',
+            'gender' => 'Perempuan',
             'birth_place' => 'Pontianak',
             'birth_date' => '1999-05-10',
             'father_name' => 'Rahman',
@@ -218,6 +220,7 @@ class SumpahProfesiTest extends TestCase
             'nim' => '22010119099',
             'nik' => '3275011204980099',
             'full_name' => 'Dr. Siti Rahma, S.Ked',
+            'gender' => 'Perempuan',
             'birth_place' => 'Pontianak',
             'birth_date' => '1999-05-10',
             'father_name' => 'H. Rahman',
@@ -241,6 +244,7 @@ class SumpahProfesiTest extends TestCase
             'nim' => '22010119099',
             'nik' => '3275011204980099',
             'full_name' => 'Attempt Edit When Locked',
+            'gender' => 'Perempuan',
             'birth_place' => 'Pontianak',
             'birth_date' => '1999-05-10',
             'father_name' => 'H. Rahman',
@@ -275,24 +279,30 @@ class SumpahProfesiTest extends TestCase
         $portalRes->assertStatus(200);
         $portalRes->assertSee('TOKEN123');
         $portalRes->assertSee('Naskah Lafal Sumpah Official');
+        $portalRes->assertSee('Keterangan Jalur Masuk');
+        $portalRes->assertSee('Jenis Kelamin');
 
         $storeRes = $this->post(route('token-access.store'), [
             'period_id' => $period->id,
             'sort_order' => 5,
             'nim' => '22010119888',
             'full_name' => 'Mahasiswa Tanpa Login',
+            'gender' => 'Laki-laki',
             'birth_place' => 'Pontianak',
             'birth_date' => '1999-12-12',
             'father_name' => 'Bapak Mahasiswa',
             'mother_name' => 'Ibu Mahasiswa',
             'admission_path' => 'SNBP/SNMPTN',
+            'admission_path_note' => 'Beasiswa Pemda Kalbar',
             'religion' => 'Islam',
         ]);
         $storeRes->assertRedirect(route('token-access.portal'));
         $this->assertDatabaseHas('oath_candidates', [
             'nim' => '22010119888',
             'full_name' => 'Mahasiswa Tanpa Login',
+            'gender' => 'Laki-laki',
             'nik' => null,
+            'admission_path_note' => 'Beasiswa Pemda Kalbar',
             'sort_order' => 5,
         ]);
     }
@@ -437,6 +447,21 @@ class SumpahProfesiTest extends TestCase
 
         // 6. Admin can also move candidate
         $this->actingAs($adminUser);
+        $andika->update(['gender' => 'Laki-laki']);
+        $maria->update(['gender' => 'Perempuan']);
+
+        $adminCandidatesRes = $this->get(route('admin.candidates.index'));
+        $adminCandidatesRes->assertStatus(200);
+        $adminCandidatesRes->assertSee('Komposisi Berdasarkan Jenis Kelamin');
+        $adminCandidatesRes->assertSee('Filter Jenis Kelamin');
+        $adminCandidatesRes->assertSee('Laki-laki');
+        $adminCandidatesRes->assertSee('Perempuan');
+
+        $filteredGenderRes = $this->get(route('admin.candidates.index', ['gender' => 'Perempuan']));
+        $filteredGenderRes->assertStatus(200);
+        $filteredGenderRes->assertSee($maria->nim);
+        $filteredGenderRes->assertDontSee($andika->nim);
+
         $adminMoveRes = $this->post(route('admin.candidates.move', $maria->id), [
             'direction' => 'up',
         ]);

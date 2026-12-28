@@ -148,7 +148,7 @@
 
                             @if(!$period->is_locked)
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 px-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded-lg text-xs transition-colors" title="Edit Biodata & Peran">
+                                    <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 px-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded-lg text-xs transition-colors" title="Edit Biodata & Peran">
                                         <i class="fa-solid fa-pen-to-square text-[10px]"></i>
                                     </button>
 
@@ -192,6 +192,9 @@
                                 <span class="text-[10px] text-gray-400 font-bold uppercase block">Agama & TTL</span>
                                 <div class="mt-1">
                                     <span class="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-bold text-gray-700">{{ $c->religion }}</span>
+                                    @if($c->gender)
+                                        <span class="px-1.5 py-0.5 bg-white border border-gray-200 rounded text-[10px] font-bold text-gray-700 ml-1">{{ $c->gender }}</span>
+                                    @endif
                                     <div class="text-[11px] text-gray-600 mt-1 leading-tight">{{ $c->birth_place }}, {{ $c->birth_date->format('d/m/Y') }}</div>
                                 </div>
                             </div>
@@ -202,6 +205,13 @@
                                     <div class="truncate">Ibu: <span class="font-bold text-gray-900">{{ $c->mother_name }}</span></div>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="text-[10px] text-gray-500 flex items-center justify-between pt-1">
+                            <span class="font-bold uppercase text-gray-400">Last Update</span>
+                            <span class="font-semibold text-gray-700">
+                                <i class="fa-regular fa-clock mr-1 text-gray-400"></i>{{ $c->updated_at ? $c->updated_at->copy()->timezone('Asia/Jakarta')->format('d/m/Y H:i') . ' WIB' : '-' }}
+                            </span>
                         </div>
                     </div>
                 @empty
@@ -226,6 +236,7 @@
                             <th class="px-3 py-2.5">NIM & Nama Peserta</th>
                             <th class="px-3 py-2.5">Agama & TTL</th>
                             <th class="px-3 py-2.5">Orang Tua</th>
+                            <th class="px-3 py-2.5 whitespace-nowrap">Last Update</th>
                             <th class="px-3 py-2.5 text-right">Aksi Data</th>
                         </tr>
                     </thead>
@@ -283,16 +294,27 @@
                                 </td>
                                 <td class="px-3 py-3">
                                     <span class="px-1.5 py-0.5 bg-gray-100 border rounded text-[10px] font-bold text-gray-700">{{ $c->religion }}</span>
+                                    @if($c->gender)
+                                        <span class="px-1.5 py-0.5 bg-gray-100 border rounded text-[10px] font-bold text-gray-700 ml-1">{{ $c->gender }}</span>
+                                    @endif
                                     <div class="text-[10px] text-gray-500 mt-1">{{ $c->birth_place }}, {{ $c->birth_date->format('d/m/Y') }}</div>
                                 </td>
                                 <td class="px-3 py-3 text-[11px]">
                                     <div>Ayah: <span class="font-semibold text-gray-800">{{ $c->father_name }}</span></div>
                                     <div>Ibu: <span class="font-semibold text-gray-800">{{ $c->mother_name }}</span></div>
                                 </td>
+                                <td class="px-3 py-3 text-[11px] whitespace-nowrap">
+                                    @if($c->updated_at)
+                                        <div class="font-semibold text-gray-700">{{ $c->updated_at->copy()->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</div>
+                                        <div class="text-[10px] text-gray-400 mt-0.5">{{ $c->updated_at->diffForHumans() }}</div>
+                                    @else
+                                        <span class="text-gray-400">-</span>
+                                    @endif
+                                </td>
                                 <td class="px-3 py-3 text-right whitespace-nowrap">
                                     @if(!$period->is_locked)
                                         <div class="flex items-center justify-end gap-1">
-                                            <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded text-xs transition-colors" title="Edit Biodata & Peran">
+                                            <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded text-xs transition-colors" title="Edit Biodata & Peran">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                             </button>
 
@@ -311,7 +333,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-3 py-8 text-center text-gray-400 font-medium">
+                                <td colspan="6" class="px-3 py-8 text-center text-gray-400 font-medium">
                                     <div class="max-w-xs mx-auto py-3">
                                         <i class="fa-solid fa-users text-3xl text-gray-300 mb-2 block"></i>
                                         <p class="text-xs text-gray-500 mb-2">Belum ada peserta yang mendaftar pada periode ini.</p>
@@ -458,9 +480,18 @@
                     </div>
                 </div>
 
-                <div class="sm:col-span-2">
-                    <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
-                    <input type="text" name="full_name" required placeholder="Nama Lengkap Mahasiswa" value="{{ old('full_name') }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-[#4e73df]">
+                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" name="full_name" required placeholder="Nama Lengkap Mahasiswa" value="{{ old('full_name') }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-[#4e73df]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                        <select name="gender" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold focus:ring-2 focus:ring-[#4e73df]">
+                            <option value="Laki-laki" {{ old('gender') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                            <option value="Perempuan" {{ old('gender') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
@@ -489,7 +520,8 @@
                         <option value="SNBP/SNMPTN" {{ old('admission_path') == 'SNBP/SNMPTN' ? 'selected' : '' }}>SNBP/SNMPTN</option>
                         <option value="SNBT/SBMPTN" {{ old('admission_path') == 'SNBT/SBMPTN' ? 'selected' : '' }}>SNBT/SBMPTN</option>
                         <option value="Mandiri" {{ old('admission_path') == 'Mandiri' ? 'selected' : '' }}>Mandiri</option>
-                        <option value="Kerjasama/Afirmasi" {{ old('admission_path') == 'Kerjasama/Afirmasi' ? 'selected' : '' }}>Kerjasama</option>
+                        <option value="Beasiswa Pemda" {{ old('admission_path') == 'Beasiswa Pemda' ? 'selected' : '' }}>Beasiswa Pemda</option>
+                        <option value="Bidikmisi" {{ old('admission_path') == 'Bidikmisi' ? 'selected' : '' }}>Bidikmisi</option>
                     </select>
                 </div>
 
@@ -503,6 +535,11 @@
                         <option value="Buddha" {{ old('religion') == 'Buddha' ? 'selected' : '' }}>Buddha</option>
                         <option value="Konghucu" {{ old('religion') == 'Konghucu' ? 'selected' : '' }}>Konghucu</option>
                     </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
+                    <input type="text" name="admission_path_note" maxlength="255" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" value="{{ old('admission_path_note') }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-[#4e73df]">
                 </div>
 
                 <div class="sm:col-span-2 p-3 bg-indigo-50/60 border border-indigo-200 rounded-lg space-y-2">
@@ -561,9 +598,18 @@
                     </div>
                 </div>
 
-                <div class="sm:col-span-2">
-                    <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
-                    <input type="text" id="edit-cand-name" name="full_name" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
+                        <input type="text" id="edit-cand-name" name="full_name" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 uppercase mb-1">Jenis Kelamin</label>
+                        <select id="edit-cand-gender" name="gender" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold focus:ring-2 focus:ring-yellow-500">
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div>
@@ -592,7 +638,8 @@
                         <option value="SNBP/SNMPTN">SNBP/SNMPTN</option>
                         <option value="SNBT/SBMPTN">SNBT/SBMPTN</option>
                         <option value="Mandiri">Mandiri</option>
-                        <option value="Kerjasama/Afirmasi">Kerjasama</option>
+                        <option value="Beasiswa Pemda">Beasiswa Pemda</option>
+                        <option value="Bidikmisi">Bidikmisi</option>
                     </select>
                 </div>
 
@@ -606,6 +653,11 @@
                         <option value="Buddha">Buddha</option>
                         <option value="Konghucu">Konghucu</option>
                     </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
+                    <input type="text" id="edit-cand-path-note" name="admission_path_note" maxlength="255" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-yellow-500">
                 </div>
 
                 <div class="sm:col-span-2 p-3 bg-indigo-50/60 border border-indigo-200 rounded-lg space-y-2">
@@ -887,16 +939,18 @@
         document.getElementById(id).classList.add('hidden');
     }
 
-    function openEditCandidateModal(id, nim, name, place, date, father, mother, path, religion, sortOrder, isOathCoordinator, isSpeechRep) {
+    function openEditCandidateModal(id, nim, name, gender, place, date, father, mother, path, pathNote, religion, sortOrder, isOathCoordinator, isSpeechRep) {
         document.getElementById('form-edit-candidate').action = "{{ url('pendaftaran-token/peserta') }}/" + id;
         document.getElementById('edit-cand-sort-order').value = sortOrder || 1;
         document.getElementById('edit-cand-nim').value = nim;
         document.getElementById('edit-cand-name').value = name;
+        document.getElementById('edit-cand-gender').value = gender || 'Laki-laki';
         document.getElementById('edit-cand-place').value = place;
         document.getElementById('edit-cand-date').value = date;
         document.getElementById('edit-cand-father').value = father;
         document.getElementById('edit-cand-mother').value = mother;
         document.getElementById('edit-cand-path').value = path;
+        document.getElementById('edit-cand-path-note').value = pathNote || '';
         document.getElementById('edit-cand-religion').value = religion;
         document.getElementById('edit-cand-oath-coordinator').checked = Boolean(isOathCoordinator);
         document.getElementById('edit-cand-speech-rep').checked = Boolean(isSpeechRep);

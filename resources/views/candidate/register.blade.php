@@ -67,9 +67,18 @@
                         <input type="text" name="nim" required value="{{ old('nim') }}" placeholder="Contoh: 22010119001" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                     </div>
 
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
-                        <input type="text" name="full_name" required value="{{ old('full_name', Auth::user()->name) }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                    <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
+                            <input type="text" name="full_name" required value="{{ old('full_name', Auth::user()->name) }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Jenis Kelamin</label>
+                            <select name="gender" required class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 font-semibold">
+                                <option value="Laki-laki" {{ old('gender') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                                <option value="Perempuan" {{ old('gender') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div>
@@ -98,7 +107,8 @@
                             <option value="SNBP/SNMPTN">SNBP / SNMPTN</option>
                             <option value="SNBT/SBMPTN">SNBT / SBMPTN</option>
                             <option value="Mandiri">Mandiri</option>
-                            <option value="Kerjasama/Afirmasi">Kerjasama / Afirmasi</option>
+                            <option value="Beasiswa Pemda">Beasiswa Pemda</option>
+                            <option value="Bidikmisi">Bidikmisi</option>
                         </select>
                     </div>
 
@@ -112,6 +122,11 @@
                             <option value="Buddha">Buddha</option>
                             <option value="Konghucu">Konghucu</option>
                         </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
+                        <input type="text" name="admission_path_note" maxlength="255" value="{{ old('admission_path_note') }}" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                     </div>
                 </div>
 

@@ -95,7 +95,10 @@
                                 <div class="text-[11px] font-mono text-[#4e73df] font-bold mt-0.5">NIM: {{ $c->nim }}</div>
                             </td>
                             <td class="px-4 py-3 font-semibold text-gray-800">
-                                {{ $c->admission_path ?: '-' }}
+                                <div>{{ $c->admission_path ?: '-' }}</div>
+                                @if($c->admission_path_note)
+                                    <div class="text-[10px] text-gray-500 font-normal mt-0.5">{{ $c->admission_path_note }}</div>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -121,7 +124,7 @@
             Sebaran Jalur Masuk Kuliah Lulusan
         </h3>
         <div class="space-y-3.5">
-            @foreach(['SNBP/SNMPTN', 'SNBT/SBMPTN', 'Mandiri', 'Kerjasama/Afirmasi'] as $path)
+            @foreach(['SNBP/SNMPTN', 'SNBT/SBMPTN', 'Mandiri', 'Beasiswa Pemda', 'Bidikmisi'] as $path)
                 @php
                     $count = $admissionStats->get($path, 0);
                     $percentage = $totalCandidates > 0 ? round(($count / $totalCandidates) * 100) : 0;

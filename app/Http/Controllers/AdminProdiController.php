@@ -308,6 +308,10 @@ class AdminProdiController extends Controller
             $candidatesQuery->where('religion', $request->religion);
         }
 
+        if ($request->filled('gender')) {
+            $candidatesQuery->where('gender', $request->gender);
+        }
+
         if ($request->filled('search')) {
             $candidatesQuery->where(function ($q) use ($request) {
                 $q->where('full_name', 'like', '%'.$request->search.'%')
@@ -353,6 +357,10 @@ class AdminProdiController extends Controller
             $candidatesQuery->where('religion', $request->religion);
         }
 
+        if ($request->filled('gender')) {
+            $candidatesQuery->where('gender', $request->gender);
+        }
+
         if ($request->filled('search')) {
             $search = $request->search;
             $candidatesQuery->where(function ($q) use ($search) {
@@ -363,16 +371,22 @@ class AdminProdiController extends Controller
 
         $candidates = $candidatesQuery->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->paginate(15);
 
-        // Cleric recap for selected period
+        // Cleric & gender recap for selected period
         $clericRecap = collect();
+        $genderRecap = collect();
         if ($selectedPeriodId) {
             $clericRecap = OathCandidate::where('period_id', $selectedPeriodId)
                 ->select('religion', DB::raw('count(*) as total'))
                 ->groupBy('religion')
                 ->get();
+
+            $genderRecap = OathCandidate::where('period_id', $selectedPeriodId)
+                ->select('gender', DB::raw('count(*) as total'))
+                ->groupBy('gender')
+                ->get();
         }
 
-        return view('admin.candidates.index', compact('candidates', 'periods', 'selectedPeriodId', 'clericRecap'));
+        return view('admin.candidates.index', compact('candidates', 'periods', 'selectedPeriodId', 'clericRecap', 'genderRecap'));
     }
 
     public function moveCandidate(Request $request, OathCandidate $candidate): RedirectResponse
