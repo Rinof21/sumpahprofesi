@@ -47,46 +47,6 @@
                     </button>
                 </div>
             </form>
-
-            <!-- Quick Demo Accounts SB Admin 2 Card -->
-            <div class="mt-6 pt-6 border-t border-gray-200">
-                <div class="text-[11px] font-black text-[#4e73df] uppercase tracking-wider text-center mb-3">
-                    ⚡ Akses Uji Coba Cepat (1-Click Demo Login)
-                </div>
-
-                @php
-                    $demoAccounts = \App\Models\User::with(['roles', 'studyProgram'])->get();
-                @endphp
-
-                <div class="space-y-2">
-                    @foreach($demoAccounts as $account)
-                        <a href="{{ route('demo.login-as', $account->id) }}" class="flex items-center justify-between p-2.5 rounded-lg bg-gray-50 border border-gray-200 hover:border-[#4e73df] hover:bg-blue-50 transition-all group">
-                            <div class="flex items-center space-x-2.5">
-                                <div class="w-7 h-7 rounded-md flex items-center justify-center font-bold text-xs
-                                    @if($account->hasRole('Superadmin')) bg-red-100 text-red-700
-                                    @elseif($account->hasRole('Admin Prodi')) bg-emerald-100 text-emerald-700
-                                    @else bg-blue-100 text-blue-700 @endif">
-                                    <i class="fa-solid 
-                                        @if($account->hasRole('Superadmin')) fa-user-shield
-                                        @elseif($account->hasRole('Admin Prodi')) fa-user-tie
-                                        @else fa-user-graduate @endif"></i>
-                                </div>
-                                <div>
-                                    <div class="text-xs font-bold text-gray-800 group-hover:text-[#4e73df]">{{ $account->name }}</div>
-                                    <div class="text-[10px] text-gray-500">{{ $account->email }}</div>
-                                </div>
-                            </div>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded border
-                                @if($account->hasRole('Superadmin')) bg-red-50 text-red-700 border-red-200
-                                @elseif($account->hasRole('Admin Prodi')) bg-emerald-50 text-emerald-700 border-emerald-200
-                                @else bg-blue-50 text-blue-700 border-blue-200 @endif">
-                                {{ $account->roles->first()?->name }} {{ $account->studyProgram ? "({$account->studyProgram->code})" : '' }}
-                            </span>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
         </div>
     </div>
 </div>
