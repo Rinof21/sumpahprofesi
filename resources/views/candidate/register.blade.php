@@ -128,6 +128,11 @@
                         <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
                         <input type="text" name="admission_path_note" maxlength="255" value="{{ old('admission_path_note') }}" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                     </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nomor WhatsApp</label>
+                        <input type="text" name="whatsapp_number" maxlength="30" value="{{ old('whatsapp_number') }}" placeholder="Contoh: 081234567890 (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                    </div>
                 </div>
 
                 <div class="pt-3 border-t border-gray-200">

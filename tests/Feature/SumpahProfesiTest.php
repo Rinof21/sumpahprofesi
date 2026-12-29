@@ -281,6 +281,8 @@ class SumpahProfesiTest extends TestCase
         $portalRes->assertSee('Naskah Lafal Sumpah Official');
         $portalRes->assertSee('Keterangan Jalur Masuk');
         $portalRes->assertSee('Jenis Kelamin');
+        $portalRes->assertSee('Nomor WhatsApp');
+        $portalRes->assertSee('No. WA');
 
         $storeRes = $this->post(route('token-access.store'), [
             'period_id' => $period->id,
@@ -292,6 +294,7 @@ class SumpahProfesiTest extends TestCase
             'birth_date' => '1999-12-12',
             'father_name' => 'Bapak Mahasiswa',
             'mother_name' => 'Ibu Mahasiswa',
+            'whatsapp_number' => '081234567890',
             'admission_path' => 'SNBP/SNMPTN',
             'admission_path_note' => 'Beasiswa Pemda Kalbar',
             'religion' => 'Islam',
@@ -301,10 +304,15 @@ class SumpahProfesiTest extends TestCase
             'nim' => '22010119888',
             'full_name' => 'Mahasiswa Tanpa Login',
             'gender' => 'Laki-laki',
+            'whatsapp_number' => '081234567890',
             'nik' => null,
             'admission_path_note' => 'Beasiswa Pemda Kalbar',
             'sort_order' => 5,
         ]);
+
+        $portalAfterStore = $this->get(route('token-access.portal'));
+        $portalAfterStore->assertStatus(200);
+        $portalAfterStore->assertSee('https://wa.me/6281234567890', false);
     }
 
     public function test_period_soft_delete_restore_and_force_delete()

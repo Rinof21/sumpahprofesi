@@ -192,6 +192,11 @@
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
             <div class="text-[10px] text-gray-400 font-bold uppercase">Jenis Kelamin</div>
             <div class="font-bold text-gray-900 mt-0.5">{{ $candidate->gender ?: '-' }}</div>
+            @if($candidate->whatsapp_url)
+                <a href="{{ $candidate->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> {{ $candidate->whatsapp_number }}
+                </a>
+            @endif
         </div>
 
         <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
@@ -579,6 +584,11 @@
                 <div class="sm:col-span-2">
                     <label class="block font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
                     <input type="text" name="admission_path_note" maxlength="255" value="{{ old('admission_path_note', $candidate->admission_path_note) }}" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Nomor WhatsApp</label>
+                    <input type="text" name="whatsapp_number" maxlength="30" value="{{ old('whatsapp_number', $candidate->whatsapp_number) }}" placeholder="Contoh: 081234567890 (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900">
                 </div>
             </div>
 

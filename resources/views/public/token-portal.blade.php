@@ -148,7 +148,7 @@
 
                             @if(!$period->is_locked)
                                 <div class="flex items-center gap-1 shrink-0">
-                                    <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 px-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded-lg text-xs transition-colors" title="Edit Biodata & Peran">
+                                    <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ addslashes($c->whatsapp_number ?? '') }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 px-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded-lg text-xs transition-colors" title="Edit Biodata & Peran">
                                         <i class="fa-solid fa-pen-to-square text-[10px]"></i>
                                     </button>
 
@@ -169,6 +169,11 @@
                         <div>
                             <div class="font-black text-sm text-gray-900 leading-snug">{{ $c->full_name }}</div>
                             <div class="text-[11px] font-mono text-[#4e73df] font-bold mt-0.5">NIM: {{ $c->nim }}</div>
+                            @if($c->whatsapp_url)
+                                <a href="{{ $c->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> {{ $c->whatsapp_number }}
+                                </a>
+                            @endif
 
                             @if($c->is_oath_coordinator || $c->is_speech_rep)
                                 <div class="flex flex-wrap gap-1.5 mt-2">
@@ -236,6 +241,7 @@
                             <th class="px-3 py-2.5">NIM & Nama Peserta</th>
                             <th class="px-3 py-2.5">Agama & TTL</th>
                             <th class="px-3 py-2.5">Orang Tua</th>
+                            <th class="px-3 py-2.5 whitespace-nowrap">No. WA</th>
                             <th class="px-3 py-2.5 whitespace-nowrap">Last Update</th>
                             <th class="px-3 py-2.5 text-right">Aksi Data</th>
                         </tr>
@@ -304,6 +310,15 @@
                                     <div>Ibu: <span class="font-semibold text-gray-800">{{ $c->mother_name }}</span></div>
                                 </td>
                                 <td class="px-3 py-3 text-[11px] whitespace-nowrap">
+                                    @if($c->whatsapp_url)
+                                        <a href="{{ $c->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                                            <i class="fa-brands fa-whatsapp text-emerald-600"></i> {{ $c->whatsapp_number }}
+                                        </a>
+                                    @else
+                                        <span class="text-gray-400">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-3 py-3 text-[11px] whitespace-nowrap">
                                     @if($c->updated_at)
                                         <div class="font-semibold text-gray-700">{{ $c->updated_at->copy()->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</div>
                                         <div class="text-[10px] text-gray-400 mt-0.5">{{ $c->updated_at->diffForHumans() }}</div>
@@ -314,7 +329,7 @@
                                 <td class="px-3 py-3 text-right whitespace-nowrap">
                                     @if(!$period->is_locked)
                                         <div class="flex items-center justify-end gap-1">
-                                            <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded text-xs transition-colors" title="Edit Biodata & Peran">
+                                            <button type="button" onclick="openEditCandidateModal('{{ $c->id }}', '{{ addslashes($c->nim) }}', '{{ addslashes($c->full_name) }}', '{{ addslashes($c->gender ?? '') }}', '{{ addslashes($c->birth_place) }}', '{{ $c->birth_date->format('Y-m-d') }}', '{{ addslashes($c->father_name) }}', '{{ addslashes($c->mother_name) }}', '{{ addslashes($c->whatsapp_number ?? '') }}', '{{ $c->admission_path }}', '{{ addslashes($c->admission_path_note ?? '') }}', '{{ $c->religion }}', '{{ $c->sort_order ?: ($i + 1) }}', {{ $c->is_oath_coordinator ? 'true' : 'false' }}, {{ $c->is_speech_rep ? 'true' : 'false' }})" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-800 border border-yellow-300 font-bold rounded text-xs transition-colors" title="Edit Biodata & Peran">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                             </button>
 
@@ -333,7 +348,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-3 py-8 text-center text-gray-400 font-medium">
+                                <td colspan="7" class="px-3 py-8 text-center text-gray-400 font-medium">
                                     <div class="max-w-xs mx-auto py-3">
                                         <i class="fa-solid fa-users text-3xl text-gray-300 mb-2 block"></i>
                                         <p class="text-xs text-gray-500 mb-2">Belum ada peserta yang mendaftar pada periode ini.</p>
@@ -542,6 +557,11 @@
                     <input type="text" name="admission_path_note" maxlength="255" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" value="{{ old('admission_path_note') }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-[#4e73df]">
                 </div>
 
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Nomor WhatsApp</label>
+                    <input type="text" name="whatsapp_number" maxlength="30" placeholder="Contoh: 081234567890 (opsional)" value="{{ old('whatsapp_number') }}" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-[#4e73df]">
+                </div>
+
                 <div class="sm:col-span-2 p-3 bg-indigo-50/60 border border-indigo-200 rounded-lg space-y-2">
                     <div class="text-[10px] font-black text-indigo-900 uppercase tracking-wider">Peran Sumpah Wisudawan (Opsional)</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -658,6 +678,11 @@
                 <div class="sm:col-span-2">
                     <label class="block font-bold text-gray-700 uppercase mb-1">Keterangan Jalur Masuk</label>
                     <input type="text" id="edit-cand-path-note" name="admission_path_note" maxlength="255" placeholder="Contoh: Beasiswa Pemda Kab. Kapuas Hulu/Sintang/dll, SBMPTN, Bidikmisi, dll. (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-yellow-500">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block font-bold text-gray-700 uppercase mb-1">Nomor WhatsApp</label>
+                    <input type="text" id="edit-cand-whatsapp" name="whatsapp_number" maxlength="30" placeholder="Contoh: 081234567890 (opsional)" class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded text-xs text-gray-900 focus:ring-2 focus:ring-yellow-500">
                 </div>
 
                 <div class="sm:col-span-2 p-3 bg-indigo-50/60 border border-indigo-200 rounded-lg space-y-2">
@@ -939,7 +964,7 @@
         document.getElementById(id).classList.add('hidden');
     }
 
-    function openEditCandidateModal(id, nim, name, gender, place, date, father, mother, path, pathNote, religion, sortOrder, isOathCoordinator, isSpeechRep) {
+    function openEditCandidateModal(id, nim, name, gender, place, date, father, mother, whatsapp, path, pathNote, religion, sortOrder, isOathCoordinator, isSpeechRep) {
         document.getElementById('form-edit-candidate').action = "{{ url('pendaftaran-token/peserta') }}/" + id;
         document.getElementById('edit-cand-sort-order').value = sortOrder || 1;
         document.getElementById('edit-cand-nim').value = nim;
@@ -949,6 +974,7 @@
         document.getElementById('edit-cand-date').value = date;
         document.getElementById('edit-cand-father').value = father;
         document.getElementById('edit-cand-mother').value = mother;
+        document.getElementById('edit-cand-whatsapp').value = whatsapp || '';
         document.getElementById('edit-cand-path').value = path;
         document.getElementById('edit-cand-path-note').value = pathNote || '';
         document.getElementById('edit-cand-religion').value = religion;

@@ -216,6 +216,11 @@
                         <td class="px-4 py-3 font-bold text-gray-900">
                             <div>{{ $c->full_name }}</div>
                             <div class="text-[10px] text-[#4e73df] font-mono">NIM: {{ $c->nim }}</div>
+                            @if($c->whatsapp_url)
+                                <a href="{{ $c->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-0.5 text-[10px] font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
+                                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> {{ $c->whatsapp_number }}
+                                </a>
+                            @endif
                             @if($c->is_oath_coordinator)
                                 <span class="inline-flex items-center gap-1 mt-0.5 px-1.5 py-0.5 bg-indigo-100 text-indigo-800 border border-indigo-200 rounded text-[9px] font-black">
                                     <i class="fa-solid fa-star text-[8px]"></i> Koordinator Sumpah

@@ -19,6 +19,7 @@ class OathCandidate extends Model
         'birth_date',
         'father_name',
         'mother_name',
+        'whatsapp_number',
         'admission_path',
         'admission_path_note',
         'religion',
@@ -48,5 +49,21 @@ class OathCandidate extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function getWhatsappUrlAttribute(): ?string
+    {
+        $raw = preg_replace('/[^0-9]/', '', (string) $this->whatsapp_number);
+        if ($raw === '') {
+            return null;
+        }
+
+        if (str_starts_with($raw, '0')) {
+            $raw = '62'.substr($raw, 1);
+        } elseif (! str_starts_with($raw, '62')) {
+            $raw = '62'.$raw;
+        }
+
+        return 'https://wa.me/'.$raw;
     }
 }
