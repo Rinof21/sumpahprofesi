@@ -29,10 +29,7 @@
             @foreach($activePeriods as $ap)
                 <div onclick="openTokenModal('{{ $ap->id }}', '{{ addslashes($ap->name) }}')" class="bg-white rounded-lg border border-gray-200 shadow-sm p-5 hover:shadow-md hover:border-[#4e73df] transition-all cursor-pointer flex flex-col justify-between group">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-[#4e73df] text-[10px] font-extrabold uppercase">
-                                {{ $ap->studyProgram->code }} - {{ $ap->studyProgram->organization }}
-                            </span>
+                        <div class="flex items-center justify-end mb-2">
                             <span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-700 uppercase">
                                 {{ $ap->quarter_code }}
                             </span>
@@ -95,7 +92,6 @@
                                 </span>
                                 <div>
                                     <div>{{ $period->studyProgram->name }}</div>
-                                    <div class="text-[10px] text-gray-400 font-normal">{{ $period->studyProgram->organization }}</div>
                                 </div>
                             </div>
                         </td>
