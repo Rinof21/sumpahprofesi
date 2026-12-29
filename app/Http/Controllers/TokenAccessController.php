@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CandidatesExport;
 use App\Models\ContactPerson;
 use App\Models\DocumentationVendor;
 use App\Models\OathCandidate;
@@ -11,6 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class TokenAccessController extends Controller
 {
@@ -182,6 +185,25 @@ class TokenAccessController extends Controller
         $remainingMinutes = $expiresAt ? max(1, ceil(($expiresAt - now()->timestamp) / 60)) : 60;
 
         return view('public.token-oath-script', compact('period', 'remainingMinutes'));
+    }
+
+    public function exportCandidates(Request $request): BinaryFileResponse|RedirectResponse
+    {
+        $periodId = $this->getVerifiedPeriodId($request);
+
+        if (! $periodId) {
+            return redirect()->route('token-access.index')->with('error', 'Sesi token telah berakhir (60 menit) atau belum dimasukkan. Silakan masukkan kode token akses.');
+        }
+
+        $period = OathPeriod::findOrFail($periodId);
+        $candidates = $period->candidates()->orderBy('sort_order', 'asc')->orderBy('id', 'asc')->get();
+
+        $fileName = 'Daftar_Kandidat_Peserta_'.date('Ymd_His').'.xlsx';
+
+        return Excel::download(
+            new CandidatesExport($candidates, $period->name, $period->event_date?->format('d F Y') ?? '-'),
+            $fileName
+        );
     }
 
     public function storeCandidate(Request $request): RedirectResponse

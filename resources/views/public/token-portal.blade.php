@@ -11,12 +11,6 @@
                 <span class="px-2.5 py-0.5 rounded bg-blue-100 text-[#4e73df] text-[10px] font-black uppercase">
                     PRODI: {{ $period->studyProgram->name }} ({{ $period->studyProgram->code }})
                 </span>
-                <span class="px-2.5 py-0.5 rounded bg-gray-100 text-gray-700 text-[10px] font-bold">
-                    Siklus: {{ $period->quarter_code }} &bull; {{ $period->event_date->format('d M Y') }}
-                </span>
-                <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-700 font-mono font-black text-[10px]" title="Token Akses Periode">
-                    <i class="fa-solid fa-key mr-1"></i>{{ $period->access_token }}
-                </span>
                 <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold flex items-center gap-1" title="Sesi token berlaku 60 menit (bebas keluar-masuk)">
                     <i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Sesi: {{ $remainingMinutes }} mnt
                 </span>
@@ -38,9 +32,12 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <a href="{{ route('token-access.export') }}" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-file-excel text-sm"></i> Export XLSX
+            </a>
             @if($period->drive_url)
                 <a href="{{ $period->drive_url }}" target="_blank" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all">
-                    <i class="fa-brands fa-google-drive text-sm"></i> Buka Drive PPT Admin
+                    <i class="fa-brands fa-google-drive text-sm"></i> Drive Upload PPT
                 </a>
             @endif
             <form action="{{ route('token-access.reset') }}" method="POST" class="w-full sm:w-auto">
@@ -71,17 +68,17 @@
     <div class="lg:col-span-2 space-y-6">
         
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div>
+            <div class="grid grid-cols-1 md:grid-cols-12 md:items-center gap-3 mb-4">
+                <div class="md:col-span-6">
                     <h2 class="text-sm font-black text-gray-900 flex items-center gap-2">
                         <i class="fa-solid fa-users text-[#4e73df]"></i> Daftar Peserta Terdaftar ({{ $period->candidates->count() }} Mahasiswa)
                     </h2>
-                    <p class="text-[11px] text-gray-500 font-semibold mt-0.5">
+                    <p class="text-[11px] text-gray-500 font-semibold mt-0.5 leading-relaxed">
                         Nomor urut dapat diatur naik/turun, serta peserta dapat menunjuk <strong>Koordinator Sumpah</strong> dan <strong>Pembaca Pesan & Kesan</strong> melalui tombol <em>Tunjuk Koordinator & Peran</em>.
                     </p>
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="md:col-span-6 flex flex-col sm:flex-row sm:flex-wrap md:justify-end items-stretch sm:items-center gap-2">
                     @if(!$period->is_locked && $period->candidates->count() > 0)
                         <button type="button" onclick="openModal('modal-assign-roles')" class="px-3 py-2 sm:py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs">
                             <i class="fa-solid fa-user-check text-xs"></i> Tunjuk Peran

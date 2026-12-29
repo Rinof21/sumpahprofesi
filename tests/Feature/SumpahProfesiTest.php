@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Exports\CandidatesExport;
 use App\Models\DocumentationVendor;
 use App\Models\OathCandidate;
 use App\Models\OathPeriod;
@@ -277,8 +278,13 @@ class SumpahProfesiTest extends TestCase
         // 3. Access portal and store candidate entry
         $portalRes = $this->get(route('token-access.portal'));
         $portalRes->assertStatus(200);
-        $portalRes->assertSee('TOKEN123');
+        $portalRes->assertDontSee('TOKEN123');
+        $portalRes->assertSee('Export XLSX');
         $portalRes->assertSee('Naskah Lafal Sumpah Official');
+
+        $exportRes = $this->get(route('token-access.export'));
+        $exportRes->assertStatus(200);
+        $exportRes->assertDownload();
         $portalRes->assertSee('Keterangan Jalur Masuk');
         $portalRes->assertSee('Jenis Kelamin');
         $portalRes->assertSee('Nomor WhatsApp');
@@ -738,5 +744,40 @@ class SumpahProfesiTest extends TestCase
             'name' => $prodi->name.' Updated',
             'organization' => 'Organisasi Baru',
         ]);
+    }
+
+    public function test_candidates_export_includes_gender_religion_and_phone_number()
+    {
+        $candidate = OathCandidate::first();
+        $candidate->update([
+            'gender' => 'Laki-laki',
+            'religion' => 'Islam',
+            'whatsapp_number' => '081234567890',
+        ]);
+
+        $export = new CandidatesExport(collect([$candidate]), 'Periode Uji', '25 January 2027');
+
+        $this->assertSame([
+            'No.',
+            'Nama Lengkap',
+            'NIM',
+            'Jenis Kelamin',
+            'Agama',
+            'Tempat, Tanggal Lahir',
+            'Jalur Masuk',
+            'Nama Ayah',
+            'Nama Ibu',
+            'Nomor HP',
+        ], $export->headings());
+
+        $row = $export->map($candidate);
+        $this->assertSame('Laki-laki', $row[3]);
+        $this->assertSame('Islam', $row[4]);
+        $this->assertSame('081234567890', $row[9]);
+
+        $adminUser = User::role('Admin Prodi')->first();
+        $exportRes = $this->actingAs($adminUser)->get(route('admin.candidates.export'));
+        $exportRes->assertStatus(200);
+        $exportRes->assertDownload();
     }
 }

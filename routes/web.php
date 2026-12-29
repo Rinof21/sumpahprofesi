@@ -28,6 +28,7 @@ Route::prefix('pendaftaran-token')->as('token-access.')->group(function () {
     Route::get('/portal', [TokenAccessController::class, 'portal'])->name('portal');
     Route::get('/susunan-acara', [TokenAccessController::class, 'eventSchedule'])->name('event-schedule');
     Route::get('/lafal-sumpah', [TokenAccessController::class, 'oathScript'])->name('oath-script');
+    Route::get('/peserta/export', [TokenAccessController::class, 'exportCandidates'])->name('export');
     Route::post('/peserta', [TokenAccessController::class, 'storeCandidate'])->name('store');
     Route::post('/peserta/reorder', [TokenAccessController::class, 'reorderCandidates'])->name('reorder');
     Route::post('/peserta/assign-roles', [TokenAccessController::class, 'assignRoles'])->name('assign-roles');
