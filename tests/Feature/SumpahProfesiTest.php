@@ -470,6 +470,14 @@ class SumpahProfesiTest extends TestCase
         $adminCandidatesRes->assertSee('Filter Jenis Kelamin');
         $adminCandidatesRes->assertSee('Laki-laki');
         $adminCandidatesRes->assertSee('Perempuan');
+        $adminCandidatesRes->assertSee('Tempat, Tgl Lahir');
+        $adminCandidatesRes->assertSee('Orang Tua');
+        $adminCandidatesRes->assertSee('Last Update');
+        $adminCandidatesRes->assertSee($andika->father_name);
+        $adminCandidatesRes->assertSee($andika->mother_name);
+        $adminCandidatesRes->assertDontSee('Slide PPT');
+        $adminCandidatesRes->assertDontSee('Tunjuk Perwakilan');
+        $adminCandidatesRes->assertDontSee('Tunjuk Koordinator');
 
         $filteredGenderRes = $this->get(route('admin.candidates.index', ['gender' => 'Perempuan']));
         $filteredGenderRes->assertStatus(200);

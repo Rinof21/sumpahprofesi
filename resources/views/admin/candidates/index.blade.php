@@ -169,12 +169,12 @@
                 <tr>
                     <th class="px-4 py-3 w-20 text-center">No. Urut</th>
                     <th class="px-4 py-3">Nama & NIM</th>
-                    <th class="px-4 py-3">Agama</th>
+                    <th class="px-4 py-3">Agama & JK</th>
+                    <th class="px-4 py-3 whitespace-nowrap">Tempat, Tgl Lahir</th>
+                    <th class="px-4 py-3">Orang Tua</th>
                     <th class="px-4 py-3">Jalur Masuk</th>
                     <th class="px-4 py-3">Pakta Tata Tertib</th>
-                    <th class="px-4 py-3">Slide PPT</th>
-                    <th class="px-4 py-3 text-center">Perwakilan Pesan-Kesan</th>
-                    <th class="px-4 py-3 text-center">Koordinator Sumpah</th>
+                    <th class="px-4 py-3 whitespace-nowrap">Last Update</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 text-gray-800">
@@ -232,19 +232,25 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 font-semibold text-gray-800">
+                        <td class="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">
                             <div>{{ $c->religion }}</div>
-                            @if($c->gender)
-                                <div class="text-[10px] text-gray-500 font-normal">{{ $c->gender }}</div>
-                            @endif
+                            <div class="text-[10px] text-gray-500 font-normal">{{ $c->gender ?: '-' }}</div>
+                        </td>
+                        <td class="px-4 py-3 text-gray-700 whitespace-nowrap">
+                            <div class="font-semibold text-gray-800">{{ $c->birth_place ?: '-' }}</div>
+                            <div class="text-[10px] text-gray-500">{{ $c->birth_date ? $c->birth_date->format('d/m/Y') : '-' }}</div>
+                        </td>
+                        <td class="px-4 py-3 text-[11px] text-gray-700 whitespace-nowrap">
+                            <div>Ayah: <span class="font-semibold text-gray-900">{{ $c->father_name ?: '-' }}</span></div>
+                            <div>Ibu: <span class="font-semibold text-gray-900">{{ $c->mother_name ?: '-' }}</span></div>
                         </td>
                         <td class="px-4 py-3 text-gray-600">
-                            <div>{{ $c->admission_path }}</div>
+                            <div class="font-semibold text-gray-800">{{ $c->admission_path }}</div>
                             @if($c->admission_path_note)
                                 <div class="text-[10px] text-gray-500 mt-0.5">{{ $c->admission_path_note }}</div>
                             @endif
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 whitespace-nowrap">
                             @if($c->agreed_rules)
                                 <span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
                                     <i class="fa-solid fa-check"></i> Disetujui
@@ -255,41 +261,12 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-4 py-3">
-                            @if($c->ppt_file_path)
-                                <a href="{{ asset('storage/' . $c->ppt_file_path) }}" target="_blank" class="text-[#4e73df] font-bold underline hover:text-[#2e59d9]">
-                                    <i class="fa-solid fa-file-powerpoint"></i> PPT Terunggah
-                                </a>
+                        <td class="px-4 py-3 text-[11px] whitespace-nowrap">
+                            @if($c->updated_at)
+                                <div class="font-semibold text-gray-700">{{ $c->updated_at->copy()->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</div>
+                                <div class="text-[10px] text-gray-400 mt-0.5">{{ $c->updated_at->diffForHumans() }}</div>
                             @else
-                                <span class="text-gray-400 italic">Belum Ada</span>
-                            @endif
-                        </td>
-                        <td class="px-4 py-3 text-center">
-                            @if($c->is_speech_rep)
-                                <span class="px-3 py-1 bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black rounded-full inline-flex items-center gap-1 shadow-sm">
-                                    <i class="fa-solid fa-microphone"></i> Perwakilan Resmi (1 Orang)
-                                </span>
-                            @else
-                                <form action="{{ route('admin.candidates.speech-rep', $c->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="px-2.5 py-1 bg-gray-100 hover:bg-[#4e73df] hover:text-white text-gray-700 text-[10px] font-bold rounded border border-gray-300 transition-colors">
-                                        Tunjuk Perwakilan
-                                    </button>
-                                </form>
-                            @endif
-                        </td>
-                        <td class="px-4 py-3 text-center">
-                            @if($c->is_oath_coordinator)
-                                <span class="px-3 py-1 bg-indigo-100 text-indigo-900 border border-indigo-300 text-[10px] font-black rounded-full inline-flex items-center gap-1 shadow-sm">
-                                    <i class="fa-solid fa-star"></i> Koordinator (1 Orang)
-                                </span>
-                            @else
-                                <form action="{{ route('admin.candidates.oath-coordinator', $c->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="px-2.5 py-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded border border-gray-300 transition-colors">
-                                        Tunjuk Koordinator
-                                    </button>
-                                </form>
+                                <span class="text-gray-400">-</span>
                             @endif
                         </td>
                     </tr>
