@@ -10,6 +10,7 @@ use App\Models\Photographer;
 use App\Models\StudyProgram;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -478,18 +479,17 @@ class SumpahProfesiTest extends TestCase
         $adminCandidatesRes->assertDontSee('Slide PPT');
         $adminCandidatesRes->assertDontSee('Tunjuk Perwakilan');
         $adminCandidatesRes->assertDontSee('Tunjuk Koordinator');
+        $adminCandidatesRes->assertDontSee('Naikkan Urutan (Ke Atas)');
+        $adminCandidatesRes->assertDontSee('Turunkan Urutan (Ke Bawah)');
 
         $filteredGenderRes = $this->get(route('admin.candidates.index', ['gender' => 'Perempuan']));
         $filteredGenderRes->assertStatus(200);
         $filteredGenderRes->assertSee($maria->nim);
         $filteredGenderRes->assertDontSee($andika->nim);
 
-        $adminMoveRes = $this->post(route('admin.candidates.move', $maria->id), [
-            'direction' => 'up',
-        ]);
-        $adminMoveRes->assertSessionHas('success');
-        $this->assertEquals(1, $maria->fresh()->sort_order);
-        $this->assertEquals(2, $andika->fresh()->sort_order);
+        $this->assertFalse(Route::has('admin.candidates.move'));
+        $this->assertFalse(Route::has('admin.candidates.reorder'));
+        $this->post("/admin/candidates/{$maria->id}/move", ['direction' => 'up'])->assertNotFound();
     }
 
     public function test_admin_and_superadmin_can_manage_documentation_and_youtube_live_streaming_vendors()
@@ -642,6 +642,15 @@ class SumpahProfesiTest extends TestCase
         $this->assertFalse((bool) $maria->fresh()->is_oath_coordinator);
         $this->assertTrue((bool) $maria->fresh()->is_speech_rep);
         $this->assertFalse((bool) $andika->fresh()->is_speech_rep);
+
+        // 7. Admin dashboard displays appointed coordinator & speech representative names
+        $this->actingAs($adminUser);
+        $dashboardRes = $this->get(route('admin.dashboard'));
+        $dashboardRes->assertStatus(200);
+        $dashboardRes->assertSee('Koordinator Peserta');
+        $dashboardRes->assertSee('Pembaca Pesan &amp; Kesan', false);
+        $dashboardRes->assertSee($andika->full_name);
+        $dashboardRes->assertSee($maria->full_name);
     }
 
     public function test_public_archive_detail_displays_two_column_layout_and_pagination()

@@ -60,6 +60,52 @@
                 </a>
             </div>
         </div>
+
+        <div class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-star text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-indigo-700 uppercase tracking-wider">Koordinator Peserta</div>
+                        @if($oathCoordinator)
+                            <div class="text-xs font-extrabold text-gray-900 truncate">{{ $oathCoordinator->full_name }}</div>
+                            <div class="text-[10px] text-gray-500 font-mono">NIM: {{ $oathCoordinator->nim }}</div>
+                        @else
+                            <div class="text-xs font-semibold text-gray-400 italic">Belum ditunjuk</div>
+                        @endif
+                    </div>
+                </div>
+                @if($oathCoordinator && $oathCoordinator->whatsapp_url)
+                    <a href="{{ $oathCoordinator->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 shrink-0 transition-colors" title="Hubungi via WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i> {{ $oathCoordinator->whatsapp_number }}
+                    </a>
+                @endif
+            </div>
+
+            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-microphone text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-amber-700 uppercase tracking-wider">Pembaca Pesan & Kesan</div>
+                        @if($speechRep)
+                            <div class="text-xs font-extrabold text-gray-900 truncate">{{ $speechRep->full_name }}</div>
+                            <div class="text-[10px] text-gray-500 font-mono">NIM: {{ $speechRep->nim }}</div>
+                        @else
+                            <div class="text-xs font-semibold text-gray-400 italic">Belum ditunjuk</div>
+                        @endif
+                    </div>
+                </div>
+                @if($speechRep && $speechRep->whatsapp_url)
+                    <a href="{{ $speechRep->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded flex items-center gap-1 shrink-0 transition-colors" title="Hubungi via WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i> {{ $speechRep->whatsapp_number }}
+                    </a>
+                @endif
+            </div>
+        </div>
     </div>
 @else
     <div class="bg-amber-50 border-l-4 border-amber-500 p-4 mb-6 rounded-lg text-xs font-bold text-amber-800 flex items-center justify-between border border-amber-200">

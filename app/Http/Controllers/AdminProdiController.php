@@ -40,6 +40,8 @@ class AdminProdiController extends Controller
         $candidatesCount = 0;
         $religionRecap = collect();
         $photographersCount = 0;
+        $oathCoordinator = null;
+        $speechRep = null;
 
         if ($activePeriod) {
             $candidatesCount = OathCandidate::where('period_id', $activePeriod->id)->count();
@@ -48,6 +50,12 @@ class AdminProdiController extends Controller
                 ->groupBy('religion')
                 ->pluck('count', 'religion');
             $photographersCount = Photographer::where('period_id', $activePeriod->id)->count();
+            $oathCoordinator = OathCandidate::where('period_id', $activePeriod->id)
+                ->where('is_oath_coordinator', true)
+                ->first();
+            $speechRep = OathCandidate::where('period_id', $activePeriod->id)
+                ->where('is_speech_rep', true)
+                ->first();
         }
 
         // Vendor Dokumentasi & Live Streaming (Rujukan Berkelanjutan Lintas Periode)
@@ -74,6 +82,8 @@ class AdminProdiController extends Controller
             'candidatesCount',
             'religionRecap',
             'photographersCount',
+            'oathCoordinator',
+            'speechRep',
             'photographerVendorsCount',
             'streamingVendorsCount',
             'totalVendorsCount'

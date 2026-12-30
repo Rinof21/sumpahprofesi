@@ -100,8 +100,6 @@ Route::middleware(['auth', 'role:Admin Prodi'])->prefix('admin')->as('admin.')->
     // Candidate & Cleric Recap
     Route::get('/candidates/export', [AdminProdiController::class, 'exportCandidates'])->name('candidates.export');
     Route::get('/candidates', [AdminProdiController::class, 'candidates'])->name('candidates.index');
-    Route::post('/candidates/reorder', [AdminProdiController::class, 'reorderCandidates'])->name('candidates.reorder');
-    Route::post('/candidates/{candidate}/move', [AdminProdiController::class, 'moveCandidate'])->name('candidates.move');
     Route::post('/candidates/{candidate}/speech-rep', [AdminProdiController::class, 'assignSpeechRep'])->name('candidates.speech-rep');
     Route::post('/candidates/{candidate}/oath-coordinator', [AdminProdiController::class, 'assignOathCoordinator'])->name('candidates.oath-coordinator');
 
